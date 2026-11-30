@@ -1,0 +1,1454 @@
+<!doctype html>
+<html lang="pt-BR">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>Meta Design</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Inter:wght@400;500;600&display=swap"
+      rel="stylesheet"
+    />
+    <style>
+      /* VOICE: estúdio de design pessoal, direto e motivador
+   IDEA: um caderno-planner de designer, com cartaz de meta no topo
+   PICTURE: anel de progresso da meta em R$ + contador de dias, grande
+   COLOUR and TYPE: papel claro/noite, uma cor de destaque escolhida pelo usuário; Syne + Inter
+   LAYOUT: cabeçalho-cartaz, abas, uma coluna de trabalho com cartões */
+      :root {
+        color-scheme: light dark;
+        --bg: light-dark(#f4f2ee, #121212);
+        --card: light-dark(#fff, #1c1c1c);
+        --ink: light-dark(#151515, #f1efe9);
+        --mut: light-dark(#6b6862, #a19d95);
+        --line: light-dark(#e3e0d9, #2c2c2c);
+        --ac: #ff4d2e;
+        --ig: #d6336c;
+        --tt: #2f9e9e;
+        --cli: #e0a100;
+        --port: #6c5ce7;
+      }
+      :root[data-theme="light"] {
+        color-scheme: light;
+      }
+      :root[data-theme="dark"] {
+        color-scheme: dark;
+      }
+      * {
+        box-sizing: border-box;
+        min-width: 0;
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font:
+          16px/1.55 Inter,
+          system-ui,
+          sans-serif;
+        overflow-x: clip;
+      }
+      h1,
+      h2,
+      h3 {
+        font-family: Syne, Inter, sans-serif;
+        line-height: 1.05;
+        margin: 0;
+        text-wrap: balance;
+      }
+      h1 {
+        font-size: clamp(30px, 5vw, 46px);
+      }
+      h2 {
+        font-size: 24px;
+        margin-bottom: 12px;
+      }
+      h3 {
+        font-size: 17px;
+      }
+      .wrap {
+        max-width: 980px;
+        margin: 0 auto;
+        padding: 0 max(4vw, 16px);
+      }
+      .hero {
+        background: var(--ac);
+        color: #fff;
+        padding: 28px 0 22px;
+      }
+      .hero .wrap {
+        display: grid;
+        grid-template-columns: minmax(0, 1fr) auto;
+        gap: 24px;
+        align-items: center;
+      }
+      .hero p {
+        margin: 6px 0 0;
+        opacity: 0.9;
+      }
+      .stats {
+        display: flex;
+        gap: 28px;
+        flex-wrap: wrap;
+        margin-top: 18px;
+      }
+      .stat b {
+        display: block;
+        font:
+          800 clamp(26px, 4vw, 36px) / 1 Syne,
+          sans-serif;
+        white-space: nowrap;
+      }
+      .stat span {
+        font-size: 13px;
+        opacity: 0.85;
+      }
+      .ring {
+        width: 150px;
+        height: 150px;
+      }
+      nav {
+        position: sticky;
+        top: 0;
+        z-index: 5;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      nav .wrap {
+        display: flex;
+        gap: 4px;
+        overflow-x: auto;
+        padding-block: 8px;
+      }
+      nav button {
+        flex: none;
+        border: 0;
+        background: none;
+        color: var(--mut);
+        font:
+          600 15px Inter,
+          sans-serif;
+        padding: 10px 14px;
+        border-radius: 999px;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      nav button.on {
+        background: var(--ink);
+        color: var(--bg);
+      }
+      main {
+        padding: 24px 0 60px;
+      }
+      .card {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 16px;
+        padding: 20px;
+        margin-bottom: 16px;
+      }
+      .row {
+        display: flex;
+        gap: 10px;
+        flex-wrap: wrap;
+        align-items: center;
+      }
+      .grid2 {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+        gap: 16px;
+      }
+      input,
+      select,
+      textarea {
+        font:
+          16px Inter,
+          sans-serif;
+        padding: 10px 12px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--bg);
+        color: var(--ink);
+        min-height: 44px;
+      }
+      textarea {
+        width: 100%;
+        min-height: 60px;
+        resize: vertical;
+      }
+      input:focus-visible,
+      select:focus-visible,
+      button:focus-visible,
+      textarea:focus-visible {
+        outline: 3px solid var(--ac);
+        outline-offset: 2px;
+      }
+      .btn {
+        border: 0;
+        background: var(--ac);
+        color: #fff;
+        font:
+          600 15px Inter,
+          sans-serif;
+        padding: 10px 18px;
+        border-radius: 10px;
+        cursor: pointer;
+        min-height: 44px;
+      }
+      .btn.ghost {
+        background: none;
+        color: var(--ink);
+        border: 1px solid var(--line);
+      }
+      .x {
+        border: 0;
+        background: none;
+        color: var(--mut);
+        cursor: pointer;
+        font-size: 20px;
+        width: 36px;
+        height: 36px;
+        border-radius: 8px;
+      }
+      .x:hover {
+        background: var(--line);
+      }
+      .bar {
+        height: 10px;
+        background: var(--line);
+        border-radius: 99px;
+        overflow: hidden;
+      }
+      .bar i {
+        display: block;
+        height: 100%;
+        background: var(--ac);
+        border-radius: 99px;
+        transition: width 0.4s;
+      }
+      .item {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        padding: 10px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .item:last-child {
+        border: 0;
+      }
+      .item label {
+        flex: 1;
+        display: flex;
+        gap: 12px;
+        align-items: center;
+        cursor: pointer;
+        min-height: 36px;
+      }
+      .item input[type="checkbox"] {
+        width: 22px;
+        height: 22px;
+        min-height: 0;
+        accent-color: var(--ac);
+        flex: none;
+      }
+      .done .t {
+        text-decoration: line-through;
+        color: var(--mut);
+      }
+      .tag {
+        font-size: 12px;
+        font-weight: 600;
+        padding: 2px 9px;
+        border-radius: 99px;
+        color: #fff;
+        white-space: nowrap;
+        flex: none;
+      }
+      .mut {
+        color: var(--mut);
+        font-size: 14px;
+      }
+      .week {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 8px;
+      }
+      .day {
+        background: var(--card);
+        border: 1px solid var(--line);
+        border-radius: 12px;
+        padding: 10px;
+        min-height: 150px;
+      }
+      .day.today {
+        border: 2px solid var(--ac);
+      }
+      .day h3 {
+        font-size: 14px;
+        display: flex;
+        justify-content: space-between;
+      }
+      .day .item {
+        padding: 5px 0;
+        font-size: 13px;
+        gap: 6px;
+      }
+      .day .item input[type="checkbox"] {
+        width: 16px;
+        height: 16px;
+      }
+      .day .item label {
+        gap: 6px;
+      }
+      .day .x {
+        width: 24px;
+        height: 24px;
+        font-size: 15px;
+      }
+      .mini {
+        width: 100%;
+        font-size: 14px;
+        padding: 6px 8px;
+        min-height: 36px;
+        margin-top: 6px;
+      }
+      .seg {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .seg button {
+        border: 1px solid var(--line);
+        background: none;
+        color: var(--ink);
+        padding: 8px 12px;
+        border-radius: 99px;
+        cursor: pointer;
+        font: 500 14px Inter;
+        min-height: 40px;
+      }
+      .seg button.on {
+        background: var(--ink);
+        color: var(--bg);
+        border-color: var(--ink);
+      }
+      .heat {
+        display: grid;
+        grid-template-columns: repeat(7, minmax(0, 1fr));
+        gap: 5px;
+        max-width: 360px;
+      }
+      .heat div {
+        aspect-ratio: 1;
+        border-radius: 5px;
+        background: var(--line);
+      }
+      .big {
+        font:
+          800 clamp(34px, 6vw, 52px) / 1 Syne,
+          sans-serif;
+        white-space: nowrap;
+      }
+      table {
+        width: 100%;
+        border-collapse: collapse;
+      }
+      td,
+      th {
+        padding: 10px 6px;
+        border-bottom: 1px solid var(--line);
+        text-align: left;
+      }
+      th {
+        font-size: 13px;
+        color: var(--mut);
+        font-weight: 600;
+      }
+      td.n {
+        text-align: right;
+        white-space: nowrap;
+      }
+      .idea {
+        font:
+          600 19px/1.35 Syne,
+          sans-serif;
+        margin: 14px 0;
+      }
+      #onb {
+        min-height: 100vh;
+        display: grid;
+        place-items: center;
+        padding: 20px;
+      }
+      #onb .card {
+        max-width: 480px;
+        width: 100%;
+      }
+      #onb label {
+        display: block;
+        font-weight: 600;
+        margin: 14px 0 6px;
+        font-size: 14px;
+      }
+      #onb input {
+        width: 100%;
+      }
+      .sw {
+        display: flex;
+        gap: 8px;
+        flex-wrap: wrap;
+      }
+      .sw button {
+        width: 40px;
+        height: 40px;
+        border-radius: 50%;
+        border: 3px solid transparent;
+        cursor: pointer;
+      }
+      .sw button.on {
+        border-color: var(--ink);
+      }
+      .hide {
+        display: none !important;
+      }
+      @media (max-width: 760px) {
+        .week {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .day {
+          min-height: 0;
+        }
+      }
+      @media (max-width: 600px) {
+        .hero .wrap {
+          grid-template-columns: minmax(0, 1fr);
+        }
+        .ring {
+          width: 120px;
+          height: 120px;
+          order: -1;
+        }
+        table {
+          font-size: 13px;
+        }
+        .stack thead {
+          display: none;
+        }
+        .stack tr {
+          display: grid;
+          padding-block: 10px;
+        }
+        .stack td {
+          display: flow-root;
+          border: 0;
+          padding: 3px 0;
+          padding-inline-start: 8em;
+          text-align: start;
+        }
+        .stack td::before {
+          content: attr(data-l);
+          float: inline-start;
+          width: 7.5em;
+          margin-inline-start: -8em;
+        }
+        .stack td:empty {
+          display: none;
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        .bar i {
+          transition: none;
+        }
+      }
+    </style>
+    <script>
+      new MutationObserver(() => {
+        for (const c of document.querySelectorAll(".stack td:not([data-l])")) {
+          let i = 0,
+            p = c;
+          while ((p = p.previousElementSibling)) i += p.colSpan;
+          c.dataset.l = c.closest("table").rows[0].cells[i]?.textContent || "";
+        }
+      }).observe(document, { childList: true, subtree: true });
+    </script>
+  </head>
+  <body>
+    <section id="onb" class="hide">
+      <form class="card" id="onbForm">
+        <h1>Bora montar sua meta</h1>
+        <p class="mut">
+          Seu planner de designer para chegar no valor que você quer, no mês que
+          você escolher.
+        </p>
+        <label for="oName">Seu nome</label
+        ><input id="oName" required placeholder="Como quer ser chamado(a)?" />
+        <label>Cor do app</label>
+        <div class="sw" id="oSw"></div>
+        <input
+          type="color"
+          id="oColor"
+          value="#ff4d2e"
+          style="margin-top: 8px; width: 80px; padding: 4px"
+        />
+        <label for="oGoal">Meta financeira (R$)</label
+        ><input
+          id="oGoal"
+          type="number"
+          min="1"
+          step="1"
+          value="5000"
+          required
+        />
+        <label for="oMonth">Até qual mês?</label
+        ><input id="oMonth" type="month" required />
+        <p style="margin-top: 20px">
+          <button class="btn" type="submit">Começar</button>
+        </p>
+      </form>
+    </section>
+
+    <div id="app" class="hide">
+      <header class="hero">
+        <div class="wrap">
+          <div>
+            <h1 id="hHi"></h1>
+            <p id="hSub"></p>
+            <div class="stats">
+              <div class="stat">
+                <b id="hDays"></b><span>dias até o prazo</span>
+              </div>
+              <div class="stat">
+                <b id="hMoney"></b><span id="hGoal"></span>
+              </div>
+              <div class="stat">
+                <b id="hToday"></b><span>do dia concluído</span>
+              </div>
+            </div>
+          </div>
+          <svg
+            class="ring"
+            viewBox="0 0 120 120"
+            aria-label="Progresso da meta"
+          >
+            <circle
+              cx="60"
+              cy="60"
+              r="50"
+              fill="none"
+              stroke="rgba(255,255,255,.25)"
+              stroke-width="12"
+            />
+            <circle
+              id="rArc"
+              cx="60"
+              cy="60"
+              r="50"
+              fill="none"
+              stroke="#fff"
+              stroke-width="12"
+              stroke-linecap="round"
+              transform="rotate(-90 60 60)"
+              stroke-dasharray="314.16"
+              stroke-dashoffset="314.16"
+            />
+            <text
+              id="rTxt"
+              x="60"
+              y="67"
+              text-anchor="middle"
+              fill="#fff"
+              font-family="Syne"
+              font-weight="800"
+              font-size="24"
+            ></text>
+          </svg>
+        </div>
+      </header>
+      <nav><div class="wrap" id="tabs"></div></nav>
+      <main class="wrap">
+        <section data-v="hoje">
+          <div class="card">
+            <div class="row" style="justify-content: space-between">
+              <h2 id="todayTitle" style="margin: 0"></h2>
+              <span class="mut" id="todayCount"></span>
+            </div>
+            <div class="bar" style="margin: 12px 0 6px">
+              <i id="todayBar"></i>
+            </div>
+            <p class="mut" id="todayMsg"></p>
+          </div>
+          <div class="grid2">
+            <div class="card">
+              <h2>Hábitos diários</h2>
+              <div id="habList"></div>
+              <form class="row" id="habForm" style="margin-top: 12px">
+                <input
+                  id="habT"
+                  placeholder="Novo hábito"
+                  style="flex: 1"
+                  required
+                /><select id="habA"></select
+                ><button class="btn">+</button>
+              </form>
+            </div>
+            <div class="card">
+              <h2>Tarefas de hoje</h2>
+              <div id="tList"></div>
+              <form class="row" id="tForm" style="margin-top: 12px">
+                <input
+                  id="tT"
+                  placeholder="Nova tarefa"
+                  style="flex: 1"
+                  required
+                /><select id="tA"></select
+                ><button class="btn">+</button>
+              </form>
+            </div>
+          </div>
+        </section>
+
+        <section data-v="semana" class="hide">
+          <div class="card">
+            <div class="row" style="justify-content: space-between">
+              <button class="btn ghost" id="wPrev">← Anterior</button>
+              <h2 id="wTitle" style="margin: 0; font-size: 20px"></h2>
+              <button class="btn ghost" id="wNext">Próxima →</button>
+            </div>
+            <div class="bar" style="margin: 14px 0 6px"><i id="wBar"></i></div>
+            <p class="mut" id="wMsg"></p>
+          </div>
+          <div class="week" id="week"></div>
+          <div class="card" style="margin-top: 16px">
+            <h2>Revisão de domingo</h2>
+            <p class="mut">
+              Como foi sua semana em cada área? O que foi feito ou não aparece
+              automaticamente.
+            </p>
+            <div id="review"></div>
+            <button class="btn" id="revSave" style="margin-top: 12px">
+              Salvar revisão
+            </button>
+            <span class="mut" id="revOk"></span>
+          </div>
+        </section>
+
+        <section data-v="financas" class="hide">
+          <div class="grid2">
+            <div class="card">
+              <p class="mut">Juntado até agora</p>
+              <div class="big" id="fTotal"></div>
+              <div class="bar" style="margin: 14px 0 8px">
+                <i id="fBar"></i>
+              </div>
+              <p class="mut" id="fMsg"></p>
+            </div>
+            <div class="card">
+              <h2>Registrar serviço</h2>
+              <form id="fForm" style="display: grid; gap: 10px">
+                <input
+                  id="fS"
+                  placeholder="Serviço (ex: capa de single)"
+                  required
+                />
+                <input id="fC" placeholder="Cliente" />
+                <div class="row">
+                  <input
+                    id="fV"
+                    type="number"
+                    min="0"
+                    step="0.01"
+                    placeholder="Valor R$"
+                    required
+                    style="flex: 1"
+                  /><input id="fD" type="date" required style="flex: 1" />
+                </div>
+                <button class="btn">Adicionar</button>
+              </form>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Serviços feitos</h2>
+            <table class="stack">
+              <thead>
+                <tr>
+                  <th>Data</th>
+                  <th>Serviço</th>
+                  <th>Cliente</th>
+                  <th style="text-align: right">Valor</th>
+                  <th></th>
+                </tr>
+              </thead>
+              <tbody id="fList"></tbody>
+            </table>
+            <p class="mut" id="fEmpty">
+              Nenhum serviço ainda. O primeiro job conta!
+            </p>
+          </div>
+        </section>
+
+        <section data-v="ideias" class="hide">
+          <div class="card">
+            <h2>Gerador de ideias</h2>
+            <div class="seg" id="iCat"></div>
+            <p class="idea" id="iTxt"></p>
+            <p class="mut" id="iFmt"></p>
+            <div class="row">
+              <button class="btn" id="iNew">Outra ideia</button
+              ><select id="iDay"></select
+              ><button class="btn ghost" id="iAdd">Colocar no planner</button
+              ><button class="btn ghost" id="iSave">Guardar</button>
+            </div>
+            <p class="mut" id="iOk"></p>
+          </div>
+          <div class="card">
+            <h2>Ideias guardadas</h2>
+            <div id="iList"></div>
+            <p class="mut" id="iEmpty">
+              Guarde ideias boas aqui pra usar depois.
+            </p>
+          </div>
+        </section>
+
+        <section data-v="constancia" class="hide">
+          <div class="grid2">
+            <div class="card">
+              <p class="mut">Sequência atual</p>
+              <div class="big" id="cStreak"></div>
+              <p class="mut">dias seguidos com pelo menos 70% do dia feito</p>
+            </div>
+            <div class="card">
+              <h3 style="margin-bottom: 10px">Últimos 35 dias</h3>
+              <div class="heat" id="cHeat"></div>
+              <p class="mut" style="margin-top: 8px">
+                Mais escuro = mais coisas feitas no dia.
+              </p>
+            </div>
+          </div>
+          <div class="card">
+            <h2>Constância por área (últimos 28 dias)</h2>
+            <div id="cAreas"></div>
+          </div>
+          <div class="card">
+            <h2>Semanas anteriores</h2>
+            <div id="cWeeks"></div>
+          </div>
+        </section>
+
+        <section data-v="perfil" class="hide">
+          <div class="card" style="max-width: 520px">
+            <h2>Perfil e meta</h2>
+            <form id="pForm" style="display: grid; gap: 10px">
+              <label class="mut"
+                >Nome<input id="pName" style="width: 100%"
+              /></label>
+              <label class="mut"
+                >Cor<input
+                  id="pColor"
+                  type="color"
+                  style="width: 80px; padding: 4px; display: block"
+              /></label>
+              <label class="mut"
+                >Meta (R$)<input
+                  id="pGoal"
+                  type="number"
+                  min="1"
+                  style="width: 100%"
+              /></label>
+              <label class="mut"
+                >Mês da meta<input id="pMonth" type="month" style="width: 100%"
+              /></label>
+              <button class="btn">Salvar</button>
+            </form>
+            <p class="mut" style="margin-top: 20px">
+              Seus dados ficam salvos só neste navegador.
+            </p>
+            <button class="btn ghost" id="pReset">
+              Apagar tudo e recomeçar
+            </button>
+            <span id="pConf" class="hide"
+              ><button class="btn" id="pYes">Confirmar</button></span
+            >
+          </div>
+        </section>
+      </main>
+    </div>
+
+    <script>
+      {
+        const AREAS = {
+          ig: { n: "Instagram", c: "var(--ig)" },
+          tt: { n: "TikTok", c: "var(--tt)" },
+          cli: { n: "Clientes", c: "var(--cli)" },
+          port: { n: "Portfólio/estudo", c: "var(--port)" },
+        };
+        const COLORS = [
+          "#ff4d2e",
+          "#d6336c",
+          "#7048e8",
+          "#1c7ed6",
+          "#0ca678",
+          "#e8590c",
+          "#212529",
+        ];
+        const DN = ["Dom", "Seg", "Ter", "Qua", "Qui", "Sex", "Sáb"];
+        const MN = [
+          "jan",
+          "fev",
+          "mar",
+          "abr",
+          "mai",
+          "jun",
+          "jul",
+          "ago",
+          "set",
+          "out",
+          "nov",
+          "dez",
+        ];
+        const IDEAS = {
+          "IG · Identidade visual": [
+            "Rebrand fictício de uma padaria do seu bairro: logo, paleta e embalagem",
+            'Carrossel "antes e depois" de uma marca que você redesenharia',
+            "Mostre o processo de um logo: rascunho, vetor, aplicação",
+            "Identidade visual completa para uma marca de café inventada",
+            "Carrossel explicando a escolha de cada cor de uma paleta",
+            "Mockups da mesma marca em 5 superfícies diferentes",
+          ],
+          "IG · Posters": [
+            "Série de 3 posters tipográficos com a mesma palavra em estilos diferentes",
+            "Poster de filme alternativo em estilo suíço",
+            "Poster de evento fictício usando só formas geométricas",
+            "Desafio: 1 poster por dia com uma cor só",
+            "Poster com tipografia experimental distorcida",
+            "Recrie um poster clássico com sua linguagem visual",
+          ],
+          "IG · Merch": [
+            "Coleção de camisetas para uma banda fictícia",
+            "Mockup de boné, ecobag e adesivos de uma mesma marca",
+            "Estampa inspirada na sua cidade",
+            "Linha de merch para um artista independente local",
+            "Carrossel mostrando a estampa do sketch ao produto",
+            "Pack de adesivos com a sua identidade pessoal",
+          ],
+          "IG · Design musical": [
+            "Capa de single para um artista que você curte (redesign)",
+            "Capa de álbum + 3 visualizers para stories",
+            "Pôster de turnê fictício",
+            "Capa inspirada no som de um gênero: o que o lo-fi parece visualmente?",
+            "Kit visual de lançamento: capa, story, post de contagem",
+            "Redesenhe a capa de um álbum clássico com outra estética",
+          ],
+          "TikTok · Design de posts": [
+            "Timelapse fazendo um post do zero em 30 segundos",
+            '"Arrumando o design ruim de um post" — antes e depois',
+            "3 erros que deixam um post amador",
+            "Template que eu uso pra posts de carrossel",
+            "Transformando um texto chato em post bonito",
+            "Tipografia: combinando fontes ao vivo",
+            'POV: cliente pediu "algo moderno"',
+            "Reagindo e refazendo posts de seguidores",
+          ],
+        };
+        const FMT = {
+          "IG · Identidade visual":
+            "Formato sugerido: carrossel 4:5 com 6 a 8 telas",
+          "IG · Posters": "Formato sugerido: post único 4:5 ou série em grade",
+          "IG · Merch": "Formato sugerido: carrossel com mockups + reels curto",
+          "IG · Design musical":
+            "Formato sugerido: post 1:1 + stories animados",
+          "TikTok · Design de posts":
+            "Formato sugerido: vídeo 9:16 de 15 a 45 segundos, com gancho nos 2 primeiros segundos",
+        };
+        const $ = (id) => document.getElementById(id);
+        const esc = (s) =>
+          String(s ?? "").replace(
+            /[&<>"']/g,
+            (c) =>
+              ({
+                "&": "&amp;",
+                "<": "&lt;",
+                ">": "&gt;",
+                '"': "&quot;",
+                "'": "&#39;",
+              })[c],
+          );
+        const uid = () => Math.random().toString(36).slice(2, 9);
+        const key = (d) =>
+          `${d.getFullYear()}-${String(d.getMonth() + 1).padStart(2, "0")}-${String(d.getDate()).padStart(2, "0")}`;
+        const parse = (k) => {
+          const [a, b, c] = k.split("-").map(Number);
+          return new Date(a, b - 1, c);
+        };
+        const addD = (d, n) => {
+          const x = new Date(d);
+          x.setDate(x.getDate() + n);
+          return x;
+        };
+        const monday = (d) => {
+          const x = new Date(d.getFullYear(), d.getMonth(), d.getDate());
+          const w = (x.getDay() + 6) % 7;
+          return addD(x, -w);
+        };
+        const brl = (v) =>
+          v.toLocaleString("pt-BR", { style: "currency", currency: "BRL" });
+        const TODAY = key(new Date());
+        let S;
+        try {
+          S = JSON.parse(localStorage.getItem("metaDesign"));
+        } catch (e) {}
+        const save = () => {
+          try {
+            localStorage.setItem("metaDesign", JSON.stringify(S));
+          } catch (e) {}
+        };
+        let tab = "hoje",
+          wOff = 0,
+          cat = Object.keys(IDEAS)[0],
+          curIdea = "";
+
+        function seed(u) {
+          const t = TODAY;
+          S = {
+            user: u,
+            habits: [
+              { id: uid(), t: "Postar ou programar conteúdo", area: "ig" },
+              { id: uid(), t: "Gravar/editar 1 vídeo pro TikTok", area: "tt" },
+              { id: uid(), t: "30 min de estudo de design", area: "port" },
+              {
+                id: uid(),
+                t: "Responder clientes e prospectar 1 contato",
+                area: "cli",
+              },
+            ],
+            habitLog: {},
+            tasks: [
+              {
+                id: uid(),
+                t: "Criar 1 poster para o portfólio",
+                area: "ig",
+                date: t,
+                done: false,
+              },
+            ],
+            jobs: [],
+            reviews: {},
+            saved: [],
+          };
+          save();
+        }
+
+        function deadline() {
+          const [y, m] = S.user.month.split("-").map(Number);
+          return new Date(y, m, 0);
+        }
+        function daysLeft() {
+          const n = new Date();
+          const t = new Date(n.getFullYear(), n.getMonth(), n.getDate());
+          return Math.max(0, Math.round((deadline() - t) / 864e5));
+        }
+        function total() {
+          return S.jobs.reduce((a, j) => a + Number(j.value || 0), 0);
+        }
+        function dayStats(k, area) {
+          const h = S.habits.filter((x) => !area || x.area === area);
+          const log = S.habitLog[k] || [];
+          const tk = S.tasks.filter(
+            (x) => x.date === k && (!area || x.area === area),
+          );
+          const isPast = k <= TODAY;
+          const tot = (isPast ? h.length : 0) + tk.length;
+          const done =
+            (isPast ? h.filter((x) => log.includes(x.id)).length : 0) +
+            tk.filter((x) => x.done).length;
+          return { tot, done };
+        }
+        const tagH = (a) =>
+          `<span class="tag" style="background:${AREAS[a].c}">${AREAS[a].n}</span>`;
+        const opts = Object.entries(AREAS)
+          .map(([k, v]) => `<option value="${k}">${v.n}</option>`)
+          .join("");
+
+        function applyColor() {
+          document.documentElement.style.setProperty("--ac", S.user.color);
+        }
+
+        function renderHero() {
+          const u = S.user,
+            t = total(),
+            p = Math.min(1, t / u.goal);
+          $("hHi").textContent = `Oi, ${u.name}!`;
+          const dl = deadline();
+          $("hSub").textContent =
+            `Meta: ${brl(u.goal)} até ${dl.getDate()} de ${MN[dl.getMonth()]} de ${dl.getFullYear()}`;
+          $("hDays").textContent = daysLeft();
+          $("hMoney").textContent = brl(t);
+          $("hGoal").textContent = `de ${brl(u.goal)}`;
+          const d = dayStats(TODAY);
+          $("hToday").textContent =
+            (d.tot ? Math.round((d.done / d.tot) * 100) : 0) + "%";
+          $("rArc").setAttribute("stroke-dashoffset", 314.16 * (1 - p));
+          $("rTxt").textContent = Math.round(p * 100) + "%";
+        }
+
+        function renderToday() {
+          const n = new Date();
+          $("todayTitle").textContent =
+            `Hoje, ${DN[n.getDay()]} ${n.getDate()} de ${MN[n.getMonth()]}`;
+          const log = S.habitLog[TODAY] || [];
+          $("habList").innerHTML =
+            S.habits
+              .map(
+                (h) =>
+                  `<div class="item ${log.includes(h.id) ? "done" : ""}"><label><input type="checkbox" data-hab="${h.id}" ${log.includes(h.id) ? "checked" : ""}><span class="t">${esc(h.t)}</span></label>${tagH(h.area)}<button class="x" data-delhab="${h.id}" aria-label="Remover">×</button></div>`,
+              )
+              .join("") ||
+            '<p class="mut">Adicione hábitos que você quer repetir todo dia.</p>';
+          const tk = S.tasks.filter((x) => x.date === TODAY);
+          $("tList").innerHTML =
+            tk.map(taskH).join("") ||
+            '<p class="mut">Nada pra hoje ainda. Adicione uma tarefa ou puxe uma ideia.</p>';
+          const d = dayStats(TODAY),
+            p = d.tot ? d.done / d.tot : 0;
+          $("todayBar").style.width = p * 100 + "%";
+          $("todayCount").textContent = `${d.done} de ${d.tot}`;
+          $("todayMsg").textContent =
+            p >= 1
+              ? "Dia completo! Você está mais perto da meta."
+              : p >= 0.5
+                ? "Mais da metade feita, segue firme."
+                : "Cada check te aproxima do objetivo.";
+        }
+        const taskH = (t) =>
+          `<div class="item ${t.done ? "done" : ""}"><label><input type="checkbox" data-task="${t.id}" ${t.done ? "checked" : ""}><span class="t">${esc(t.t)}</span></label>${tagH(t.area)}<button class="x" data-deltask="${t.id}" aria-label="Remover">×</button></div>`;
+
+        function weekDays() {
+          const m = addD(monday(new Date()), wOff * 7);
+          return [...Array(7)].map((_, i) => addD(m, i));
+        }
+        function renderWeek() {
+          const ds = weekDays(),
+            wk = key(ds[0]);
+          $("wTitle").textContent =
+            `${ds[0].getDate()} ${MN[ds[0].getMonth()]} – ${ds[6].getDate()} ${MN[ds[6].getMonth()]}`;
+          let tot = 0,
+            done = 0;
+          $("week").innerHTML = ds
+            .map((d) => {
+              const k = key(d),
+                s = dayStats(k);
+              tot += s.tot;
+              done += s.done;
+              const tk = S.tasks.filter((x) => x.date === k);
+              return `<div class="day ${k === TODAY ? "today" : ""}"><h3><span>${DN[d.getDay()]} ${d.getDate()}</span><span class="mut">${s.done}/${s.tot}</span></h3>
+  ${tk.map((t) => `<div class="item ${t.done ? "done" : ""}"><label><input type="checkbox" data-task="${t.id}" ${t.done ? "checked" : ""}><span class="t">${esc(t.t)}</span></label><span class="tag" style="background:${AREAS[t.area].c};padding:0 6px">${AREAS[t.area].n[0]}</span><button class="x" data-deltask="${t.id}" aria-label="Remover">×</button></div>`).join("")}
+  <form data-addday="${k}"><input class="mini" placeholder="+ tarefa" aria-label="Nova tarefa"><select class="mini">${opts}</select></form></div>`;
+            })
+            .join("");
+          const p = tot ? done / tot : 0;
+          $("wBar").style.width = p * 100 + "%";
+          $("wMsg").textContent =
+            `${done} de ${tot} itens feitos na semana (${Math.round(p * 100)}%), incluindo hábitos diários.`;
+          const r = S.reviews[wk] || {};
+          $("review").innerHTML = Object.entries(AREAS)
+            .map(([a, v]) => {
+              let t = 0,
+                dn = 0;
+              const miss = [];
+              ds.forEach((d) => {
+                const k = key(d),
+                  s = dayStats(k, a);
+                t += s.tot;
+                dn += s.done;
+                S.tasks
+                  .filter((x) => x.date === k && x.area === a && !x.done)
+                  .forEach((x) => miss.push(x.t));
+              });
+              const st = r[a]?.s || "";
+              return `<div style="padding:14px 0;border-bottom:1px solid var(--line)"><div class="row" style="justify-content:space-between">${tagH(a)}<span class="mut">${dn}/${t} feitos</span></div>
+  ${miss.length ? `<p class="mut" style="margin:6px 0">Ficou pra trás: ${miss.slice(0, 4).map(esc).join(", ")}${miss.length > 4 ? "…" : ""}</p>` : ""}
+  <div class="seg" data-rev="${a}" style="margin:8px 0">${[
+    ["sim", "Consegui"],
+    ["parcial", "Em parte"],
+    ["nao", "Não consegui"],
+  ]
+    .map(
+      ([k, l]) =>
+        `<button type="button" data-s="${k}" class="${st === k ? "on" : ""}">${l}</button>`,
+    )
+    .join("")}</div>
+  <textarea data-revn="${a}" placeholder="O que funcionou, o que mudar na próxima semana?">${esc(r[a]?.n || "")}</textarea></div>`;
+            })
+            .join("");
+          $("revOk").textContent = "";
+        }
+
+        function renderFin() {
+          const t = total(),
+            g = S.user.goal,
+            rest = Math.max(0, g - t),
+            dl = daysLeft(),
+            wk = Math.max(1, Math.ceil(dl / 7));
+          $("fTotal").textContent = brl(t);
+          $("fBar").style.width = Math.min(100, (t / g) * 100) + "%";
+          $("fMsg").textContent = rest
+            ? `Faltam ${brl(rest)}. Dá ${brl(rest / wk)} por semana nas próximas ${wk} semanas.`
+            : "Meta batida! Hora de definir a próxima.";
+          const js = [...S.jobs].sort((a, b) => b.date.localeCompare(a.date));
+          $("fList").innerHTML = js
+            .map(
+              (j) =>
+                `<tr><td>${esc(parse(j.date).toLocaleDateString("pt-BR"))}</td><td>${esc(j.service)}</td><td>${esc(j.client)}</td><td class="n">${esc(brl(Number(j.value)))}</td><td><button class="x" data-deljob="${j.id}" aria-label="Remover">×</button></td></tr>`,
+            )
+            .join("");
+          $("fEmpty").classList.toggle("hide", js.length > 0);
+        }
+
+        function newIdea() {
+          const l = IDEAS[cat];
+          let i;
+          do {
+            i = l[Math.floor(Math.random() * l.length)];
+          } while (i === curIdea && l.length > 1);
+          curIdea = i;
+          $("iTxt").textContent = i;
+          $("iFmt").textContent = FMT[cat];
+          $("iOk").textContent = "";
+        }
+        function renderIdeas() {
+          $("iCat").innerHTML = Object.keys(IDEAS)
+            .map(
+              (c) =>
+                `<button data-cat="${esc(c)}" class="${c === cat ? "on" : ""}">${esc(c)}</button>`,
+            )
+            .join("");
+          if (!curIdea) newIdea();
+          const ds = weekDays();
+          $("iDay").innerHTML = [...Array(7)]
+            .map((_, i) => {
+              const d = addD(new Date(), i);
+              return `<option value="${key(d)}">${i ? DN[d.getDay()] + " " + d.getDate() : "Hoje"}</option>`;
+            })
+            .join("");
+          $("iList").innerHTML = S.saved
+            .map(
+              (s) =>
+                `<div class="item"><span class="t" style="flex:1">${esc(s.t)}</span>${tagH(s.area)}<button class="x" data-delidea="${s.id}" aria-label="Remover">×</button></div>`,
+            )
+            .join("");
+          $("iEmpty").classList.toggle("hide", S.saved.length > 0);
+        }
+        const catArea = () => (cat.startsWith("TikTok") ? "tt" : "ig");
+
+        function renderCons() {
+          const today = parse(TODAY);
+          let streak = 0;
+          for (let i = 0; i < 365; i++) {
+            const s = dayStats(key(addD(today, -i)));
+            if (s.tot && s.done / s.tot >= 0.7) streak++;
+            else if (i > 0) break;
+          }
+          $("cStreak").textContent = streak + (streak === 1 ? " dia" : " dias");
+          const start = addD(monday(today), -28);
+          $("cHeat").innerHTML = [...Array(35)]
+            .map((_, i) => {
+              const d = addD(start, i),
+                k = key(d),
+                s = dayStats(k),
+                p = s.tot ? s.done / s.tot : 0;
+              return `<div title="${k}: ${Math.round(p * 100)}%" style="${k > TODAY ? "opacity:.3" : p ? `background:color-mix(in srgb,var(--ac) ${20 + p * 80}%,transparent)` : ""}"></div>`;
+            })
+            .join("");
+          $("cAreas").innerHTML = Object.entries(AREAS)
+            .map(([a, v]) => {
+              let t = 0,
+                d = 0;
+              for (let i = 0; i < 28; i++) {
+                const s = dayStats(key(addD(today, -i)), a);
+                t += s.tot;
+                d += s.done;
+              }
+              const p = t ? Math.round((d / t) * 100) : 0;
+              return `<div style="margin:12px 0"><div class="row" style="justify-content:space-between"><b>${v.n}</b><span class="mut">${p}% · ${d}/${t}</span></div><div class="bar" style="margin-top:6px"><i style="width:${p}%;background:${v.c}"></i></div></div>`;
+            })
+            .join("");
+          const ws = Object.keys(S.reviews).sort().reverse().slice(0, 6);
+          const L = {
+            sim: "Consegui",
+            parcial: "Em parte",
+            nao: "Não consegui",
+          };
+          $("cWeeks").innerHTML =
+            ws
+              .map((w) => {
+                const d = parse(w);
+                return `<div style="padding:10px 0;border-bottom:1px solid var(--line)"><b>Semana de ${d.getDate()} ${MN[d.getMonth()]}</b><div class="row" style="margin-top:6px">${Object.entries(
+                  S.reviews[w],
+                )
+                  .filter(([, r]) => r.s)
+                  .map(
+                    ([a, r]) => `${tagH(a)}<span class="mut">${L[r.s]}</span>`,
+                  )
+                  .join("")}</div></div>`;
+              })
+              .join("") ||
+            '<p class="mut">Faça a revisão de domingo na aba Semana para ver o histórico aqui.</p>';
+        }
+
+        function renderProfile() {
+          const u = S.user;
+          $("pName").value = u.name;
+          $("pColor").value = u.color;
+          $("pGoal").value = u.goal;
+          $("pMonth").value = u.month;
+        }
+
+        const TABS = [
+          ["hoje", "Hoje"],
+          ["semana", "Semana"],
+          ["financas", "Finanças"],
+          ["ideias", "Ideias"],
+          ["constancia", "Constância"],
+          ["perfil", "Perfil"],
+        ];
+        function render() {
+          applyColor();
+          renderHero();
+          $("tabs").innerHTML = TABS.map(
+            ([k, l]) =>
+              `<button data-tab="${k}" class="${k === tab ? "on" : ""}">${l}</button>`,
+          ).join("");
+          document
+            .querySelectorAll("[data-v]")
+            .forEach((s) => s.classList.toggle("hide", s.dataset.v !== tab));
+          ({
+            hoje: renderToday,
+            semana: renderWeek,
+            financas: renderFin,
+            ideias: renderIdeas,
+            constancia: renderCons,
+            perfil: renderProfile,
+          })[tab]();
+        }
+
+        function start() {
+          if (!S || !S.user) {
+            $("onb").classList.remove("hide");
+            $("app").classList.add("hide");
+            const m = addD(new Date(), 90);
+            $("oMonth").value =
+              `${m.getFullYear()}-${String(m.getMonth() + 1).padStart(2, "0")}`;
+            const sw = () => {
+              $("oSw").innerHTML = COLORS.map(
+                (c) =>
+                  `<button type="button" data-c="${c}" style="background:${c}" class="${c === $("oColor").value ? "on" : ""}" aria-label="Cor ${c}"></button>`,
+              ).join("");
+            };
+            sw();
+            $("oSw").onclick = (e) => {
+              const c = e.target.dataset.c;
+              if (c) {
+                $("oColor").value = c;
+                sw();
+                document.documentElement.style.setProperty("--ac", c);
+              }
+            };
+            $("oColor").oninput = (e) => {
+              sw();
+              document.documentElement.style.setProperty(
+                "--ac",
+                e.target.value,
+              );
+            };
+            return;
+          }
+          $("onb").classList.add("hide");
+          $("app").classList.remove("hide");
+          render();
+        }
+
+        $("onbForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          seed({
+            name: $("oName").value.trim(),
+            color: $("oColor").value,
+            goal: Number($("oGoal").value),
+            month: $("oMonth").value,
+          });
+          start();
+        });
+        $("habA").innerHTML = opts;
+        $("tA").innerHTML = opts;
+
+        document.addEventListener("click", (e) => {
+          const d = e.target.dataset || {};
+          if (d.tab) {
+            tab = d.tab;
+            render();
+            return;
+          }
+          if (d.delhab) {
+            S.habits = S.habits.filter((h) => h.id !== d.delhab);
+            save();
+            render();
+          }
+          if (d.deltask) {
+            S.tasks = S.tasks.filter((t) => t.id !== d.deltask);
+            save();
+            render();
+          }
+          if (d.deljob) {
+            S.jobs = S.jobs.filter((j) => j.id !== d.deljob);
+            save();
+            render();
+          }
+          if (d.delidea) {
+            S.saved = S.saved.filter((j) => j.id !== d.delidea);
+            save();
+            render();
+          }
+          if (d.cat) {
+            cat = d.cat;
+            curIdea = "";
+            render();
+          }
+          if (d.s) {
+            const seg = e.target.closest("[data-rev]");
+            seg
+              .querySelectorAll("button")
+              .forEach((b) => b.classList.toggle("on", b === e.target));
+          }
+        });
+        document.addEventListener("change", (e) => {
+          const d = e.target.dataset;
+          if (d.hab) {
+            const l = S.habitLog[TODAY] || (S.habitLog[TODAY] = []);
+            const i = l.indexOf(d.hab);
+            i < 0 ? l.push(d.hab) : l.splice(i, 1);
+            save();
+            render();
+          }
+          if (d.task) {
+            const t = S.tasks.find((x) => x.id === d.task);
+            t.done = e.target.checked;
+            save();
+            render();
+          }
+        });
+        document.addEventListener("submit", (e) => {
+          const f = e.target;
+          if (!f.dataset.addday) return;
+          e.preventDefault();
+          const [i, s] = f.elements;
+          if (!i.value.trim()) return;
+          S.tasks.push({
+            id: uid(),
+            t: i.value.trim(),
+            area: s.value,
+            date: f.dataset.addday,
+            done: false,
+          });
+          save();
+          render();
+        });
+        $("habForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          S.habits.push({
+            id: uid(),
+            t: $("habT").value.trim(),
+            area: $("habA").value,
+          });
+          save();
+          render();
+        });
+        $("tForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          S.tasks.push({
+            id: uid(),
+            t: $("tT").value.trim(),
+            area: $("tA").value,
+            date: TODAY,
+            done: false,
+          });
+          save();
+          render();
+        });
+        $("wPrev").onclick = () => {
+          wOff--;
+          render();
+        };
+        $("wNext").onclick = () => {
+          wOff++;
+          render();
+        };
+        $("revSave").onclick = () => {
+          const wk = key(weekDays()[0]),
+            r = {};
+          Object.keys(AREAS).forEach((a) => {
+            const on = document.querySelector(`[data-rev="${a}"] .on`);
+            r[a] = {
+              s: on ? on.dataset.s : "",
+              n: document.querySelector(`[data-revn="${a}"]`).value,
+            };
+          });
+          S.reviews[wk] = r;
+          save();
+          $("revOk").textContent = "Revisão salva!";
+        };
+        $("fD").value = TODAY;
+        $("fForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          S.jobs.push({
+            id: uid(),
+            service: $("fS").value.trim(),
+            client: $("fC").value.trim(),
+            value: Number($("fV").value),
+            date: $("fD").value,
+          });
+          save();
+          $("fForm").reset();
+          $("fD").value = TODAY;
+          render();
+        });
+        $("iNew").onclick = newIdea;
+        $("iAdd").onclick = () => {
+          S.tasks.push({
+            id: uid(),
+            t: curIdea,
+            area: catArea(),
+            date: $("iDay").value,
+            done: false,
+          });
+          save();
+          $("iOk").textContent = "Adicionada ao planner!";
+        };
+        $("iSave").onclick = () => {
+          S.saved.push({ id: uid(), t: curIdea, area: catArea() });
+          save();
+          renderIdeas();
+          $("iOk").textContent = "Ideia guardada.";
+        };
+        $("pForm").addEventListener("submit", (e) => {
+          e.preventDefault();
+          Object.assign(S.user, {
+            name: $("pName").value.trim() || S.user.name,
+            color: $("pColor").value,
+            goal: Number($("pGoal").value) || S.user.goal,
+            month: $("pMonth").value || S.user.month,
+          });
+          save();
+          render();
+        });
+        $("pReset").onclick = () => $("pConf").classList.remove("hide");
+        $("pYes").onclick = () => {
+          S = null;
+          try {
+            localStorage.removeItem("metaDesign");
+          } catch (e) {}
+          tab = "hoje";
+          start();
+        };
+        start();
+      }
+    </script>
+  </body>
+</html>
